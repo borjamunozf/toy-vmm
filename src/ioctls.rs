@@ -34,6 +34,7 @@ const _IOC_SIZEBITS: u64 = 14;
 const _IOC_NRBITS: u64 = 8;
 const _IOC_TYPEBITS: u64 = 8;
 pub const _IOC_NONE: u64 = 0x00;
+pub const _IOC_WRITE: u64 = 0x1;
 pub const _IOC_NRSHIFT: u64 = 0;
 pub const _IOC_TYPESHIFT: u64 = _IOC_NRSHIFT+_IOC_NRBITS;
 pub const _IOC_SIZESHIFT: u64 = _IOC_TYPESHIFT + _IOC_TYPEBITS;
@@ -55,5 +56,14 @@ macro_rules! IO {
     };
 }
 
+#[macro_export]
+macro_rules! _IOW {
+   ($typ:expr, $nr:expr, $size_type:ty) => {
+        _IOC!(_IOC_WRITE, $typ, $nr, core::mem::size_of::<$size_type>() as u64)
+    };
+}
+
+
 pub(crate) use IO;
 pub(crate) use _IOC;
+pub(crate) use _IOW;
